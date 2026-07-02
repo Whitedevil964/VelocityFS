@@ -1,0 +1,318 @@
+<Window x:Class="RoboCopyApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VelocityFS" Height="750" Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackgroundBrush}" 
+        Foreground="{StaticResource PrimaryTextBrush}"
+        FontFamily="{StaticResource InterFont}"
+        Icon="app_icon.png">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AccentHoverBrush}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{StaticResource DisabledBackgroundBrush}"/>
+                    <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DestructiveButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource DestructiveBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource DestructiveHoverBrush}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{StaticResource DisabledBackgroundBrush}"/>
+                    <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PauseButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource BorderBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Modern TextBox Style -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource WindowBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="{StaticResource DisabledBackgroundBrush}"/>
+                    <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Progress Bar Style -->
+        <Style TargetType="ProgressBar">
+            <Setter Property="Background" Value="{StaticResource WindowBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="4" ClipToBounds="True">
+                            <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" CornerRadius="4"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Card Container Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <!-- Labels -->
+        <Style x:Key="FormLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="VelocityFS High-Performance Engine" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,16"/>
+
+        <!-- Configuration Area Card -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Source/Dest Paths -->
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="SOURCE DIRECTORY" Style="{StaticResource FormLabel}"/>
+                            <TextBox x:Name="txtSource" Margin="0,0,8,0" AllowDrop="True" DragEnter="TxtPath_DragEnter" Drop="TxtSource_Drop" ToolTip="Drag and drop a folder here"/>
+                        </StackPanel>
+                        <Button Content="Browse" VerticalAlignment="Bottom" Grid.Column="1" Click="BtnBrowseSource_Click" Style="{StaticResource PauseButtonStyle}" Padding="12,7"/>
+                    </Grid>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="DESTINATION DIRECTORY" Style="{StaticResource FormLabel}"/>
+                            <TextBox x:Name="txtDest" Margin="0,0,8,0" AllowDrop="True" DragEnter="TxtPath_DragEnter" Drop="TxtDest_Drop" ToolTip="Drag and drop a folder here"/>
+                        </StackPanel>
+                        <Button Content="Browse" VerticalAlignment="Bottom" Grid.Column="1" Click="BtnBrowseDest_Click" Style="{StaticResource PauseButtonStyle}" Padding="12,7"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Exclude Filters & Options -->
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,0,0">
+                    <StackPanel Margin="0,0,16,0" Width="180">
+                        <TextBlock Text="EXCLUDE FILTERS" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="txtExclude" ToolTip="e.g. *.tmp, node_modules"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0" Width="100">
+                        <TextBlock Text="MODE" Style="{StaticResource FormLabel}"/>
+                        <ComboBox x:Name="cmbMode" Foreground="Black" SelectedIndex="0" Padding="8,6" Background="{StaticResource WindowBackgroundBrush}">
+                            <ComboBoxItem Content="Copy"/>
+                            <ComboBoxItem Content="Move"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0" Width="80">
+                        <TextBlock Text="THREADS" Style="{StaticResource FormLabel}"/>
+                        <TextBox x:Name="txtThreads" Text="8"/>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,2">
+                        <CheckBox x:Name="chkVerify" Content="Verify Checksums" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Action Area Card -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Padding="16,12">
+            <Grid>
+                <TextBlock x:Name="lblStatus" Text="Ready" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource PrimaryTextBrush}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnPause" Content="PAUSE" Style="{StaticResource PauseButtonStyle}" Width="100" Margin="0,0,10,0" IsEnabled="False" Click="BtnPause_Click"/>
+                    <Button x:Name="btnStop" Content="STOP" Style="{StaticResource DestructiveButtonStyle}" FontWeight="Bold" Width="100" Click="BtnStop_Click" Margin="0,0,10,0" IsEnabled="False"/>
+                    <Button x:Name="btnStart" Content="START TRANSFER" FontWeight="Bold" Width="160" Click="BtnStart_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Logs & Per-File List -->
+        <Grid Grid.Row="3" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- File List -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="FILE PROGRESS" Style="{StaticResource FormLabel}"/>
+                    <ListView x:Name="lstProgress" Grid.Row="1" Background="{StaticResource LogBackgroundBrush}" Foreground="{StaticResource PrimaryTextBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Status" Width="80" DisplayMemberBinding="{Binding Status}" />
+                                <GridViewColumn Header="File" Width="180" DisplayMemberBinding="{Binding Filename}" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Raw Logs -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="SYSTEM LOGS" Style="{StaticResource FormLabel}"/>
+                    <TextBox x:Name="txtLog" Grid.Row="1" Background="{StaticResource LogBackgroundBrush}" Foreground="{StaticResource LogTextBrush}" BorderThickness="1" 
+                             IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" 
+                             FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="12"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status Dashboard Card -->
+        <Border Grid.Row="4" Style="{StaticResource CardStyle}" Margin="0" ClipToBounds="True">
+            <Grid>
+                <!-- Active Transfer Accent Bar -->
+                <Border x:Name="activeTransferBorder" Height="3" Background="{StaticResource AccentBrush}" VerticalAlignment="Top" Margin="-16,-16,-16,0" Opacity="0"/>
+                
+                <Grid Margin="0,8,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Top row: Progress bar and Sparkline -->
+                    <Grid Grid.Row="0" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <Grid Margin="0,0,0,8">
+                                <TextBlock Text="OVERALL PROGRESS" Style="{StaticResource FormLabel}"/>
+                                <TextBlock x:Name="lblPercentage" Text="0%" FontFamily="{StaticResource JetBrainsMonoFont}" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar x:Name="progressBar"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="LIVE SPEED (MB/s)" Style="{StaticResource FormLabel}"/>
+                            <Border Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Height="40" CornerRadius="4" ClipToBounds="True">
+                                <Polyline x:Name="sparklineGraph" Stroke="{StaticResource SuccessAccentBrush}" StrokeThickness="2" Points="0,40 150,40"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Bottom row: Stats -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel>
+                            <TextBlock Text="SPEED" Style="{StaticResource FormLabel}"/>
+                            <TextBlock x:Name="lblSpeed" Text="0 MB/s" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="18" Foreground="{StaticResource PrimaryTextBrush}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="TRANSFERRED" Style="{StaticResource FormLabel}"/>
+                            <TextBlock x:Name="lblTransferred" Text="0 / 0 Bytes" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="18" Foreground="{StaticResource PrimaryTextBrush}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="ETA" Style="{StaticResource FormLabel}"/>
+                            <TextBlock x:Name="lblEta" Text="00:00:00" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="18" Foreground="{StaticResource PrimaryTextBrush}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
