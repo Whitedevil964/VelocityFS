@@ -7,7 +7,7 @@
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows)](https://microsoft.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-blue?style=flat-square)](#)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-blue?style=flat-square)](https://github.com/Whitedevil964/VelocityFS/releases/latest)
 [![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen?style=flat-square)](#)
 
 </div>
@@ -40,7 +40,7 @@ VelocityFS brings the raw speed of native multithreading to a beautiful, modern 
 ## 📦 Installation
 
 ### Option A: Download Installer (Recommended)
-1. Head over to the [Releases](#) page.
+1. Head over to the [Releases](https://github.com/Whitedevil964/VelocityFS/releases/latest) page.
 2. Download the latest `VelocityFS-Setup.exe`.
 3. Run the installer to easily add the app to your Program Files and Start Menu.
 
